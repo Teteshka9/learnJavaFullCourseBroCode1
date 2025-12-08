@@ -11,8 +11,8 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
 
-        int randomNumber = ThreadLocalRandom.current().nextInt();
-
+        int randomNumber = ThreadLocalRandom.current().nextInt(100);
+        System.out.println("this is the way to create random number: " + randomNumber);
         List<String> items = new ArrayList<>();
 
         items.add("Test");
