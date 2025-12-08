@@ -1,15 +1,17 @@
 package org.example;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Scanner;
+
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collector;
+import java.util.stream.Collectors;
+import java.util.Arrays;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
 
+        int randomNumber = ThreadLocalRandom.current().nextInt();
 
         List<String> items = new ArrayList<>();
 
@@ -30,14 +32,46 @@ public class Main {
                 .map(i -> capitalize(i))
                 .forEach(System.out:: println);
 
+        String likeNumber = "11223344556677889900";
+
+        String result = likeNumber.chars()
+                .mapToObj(c -> (char) c)
+                .map(c -> {
+                    if (c >= '0' && c <= '4') {
+                        return "0";
+                    } else {
+                        return "1";
+                    }
+                })
+                .collect(Collectors.joining());
+
+        System.out.println(result);
 
 
+        System.out.println(capitalize("hello world jlsajdfl , lsdjfla, jlsdjf la"));
     }
 
     public static String capitalize(String str) {
         if (str == null || str.isEmpty()) {
             return str;
         }
-        return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
+//        return str.substring(0, 1).toUpperCase() + str.substring(0,1).toUpperCase();
+
+        StringBuilder result = new StringBuilder();
+        boolean capitalizeNext = true;
+
+        for (char c : str.toCharArray()) {
+            if (Character.isWhitespace(c)) {
+                capitalizeNext = true;
+                result.append(c);
+            } else if (capitalizeNext) {
+                result.append(Character.toUpperCase(c));
+                capitalizeNext = false;
+            } else {
+                result.append(c);
+            }
+        }
+        return result.toString();
     }
+
 }
